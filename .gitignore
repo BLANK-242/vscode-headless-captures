@@ -1,0 +1,13 @@
+node_modules/
+# server state: token, VS Code server, settings, browser profile
+.state/
+# demo build outputs and captures
+*.exe
+examples/demo/greet
+examples/demo/guess
+examples/demo/out/
+__pycache__/
+# local secrets and environments, never committed
+.env
+.env.*
+.venv/

@@ -1,0 +1,12 @@
+{
+  "name": "vscode-headless-captures",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real VS Code screenshots of source files and terminal runs, taken in the background with no window on screen.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "playwright-core": "1.64.1"
+  }
+}

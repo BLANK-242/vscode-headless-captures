@@ -1,0 +1,54 @@
+{
+    // Settings of the VS Code instance used for the screenshots (copied by serve.sh to
+    // <state>/server/data/Machine/settings.json). The user's own VS Code is not touched.
+    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.startupEditor": "none",
+    "workbench.tips.enabled": false,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.enableExperiments": false,
+    "chat.disableAIFeatures": true,
+    "extensions.ignoreRecommendations": true,
+    "update.mode": "none",
+    "telemetry.telemetryLevel": "off",
+    "security.workspace.trust.enabled": false,
+    "git.enabled": false,
+    "files.exclude": { "**/.ipynb_checkpoints": true },
+    "search.exclude": { "**/.ipynb_checkpoints": true },
+    "scm.diffDecorations": "none",
+
+    "editor.fontSize": 14,
+    "editor.minimap.enabled": false,
+    "editor.scrollbar.vertical": "hidden",
+    "editor.scrollBeyondLastLine": true,
+    "editor.wordWrap": "on",
+    "editor.stickyScroll.enabled": false,
+    "editor.renderLineHighlight": "none",
+    "editor.occurrencesHighlight": "off",
+    "editor.selectionHighlight": false,
+    "editor.matchBrackets": "never",
+    "editor.lightbulb.enabled": "off",
+    "editor.hover.enabled": false,
+    "editor.inlayHints.enabled": "off",
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.invisibleCharacters": false,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "breadcrumbs.enabled": false,
+
+    "terminal.integrated.gpuAcceleration": "off",
+    "terminal.integrated.fontSize": 14,
+    "terminal.integrated.defaultProfile.windows": "Capture Bash",
+    "terminal.integrated.profiles.windows": {
+        "Capture Bash": {
+            "path": "C:\\Program Files\\Git\\bin\\bash.exe",
+            "args": ["--noprofile", "--norc", "-i"],
+            "env": { "PS1": "\\W $ " },
+            "icon": "terminal-bash"
+        }
+    },
+    "terminal.integrated.shellIntegration.enabled": false,
+    "terminal.integrated.enablePersistentSessions": false,
+    "terminal.integrated.stickyScroll.enabled": false,
+    "terminal.integrated.suggest.enabled": false,
+    "terminal.integrated.initialHint": false,
+    "terminal.integrated.showExitAlert": false
+}

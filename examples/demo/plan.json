@@ -1,0 +1,28 @@
+{
+  "title": "Demo: two C programs and a Python script",
+  "exercises": [
+    {
+      "num": 1,
+      "file": "greet.c",
+      "steps": [
+        { "cmd": "gcc -Wall -Wextra -std=c11 -o greet greet.c" },
+        { "cmd": "./greet", "inputs": ["Ada", "36"] },
+        { "cmd": "./greet", "inputs": ["Alan", "abc"] },
+        { "cmd": "echo $?" }
+      ]
+    },
+    {
+      "num": 2,
+      "file": "guess.c",
+      "steps": [
+        { "cmd": "gcc -Wall -Wextra -std=c11 -o guess guess.c" },
+        { "cmd": "./guess 37", "bisect": [1, 100] }
+      ]
+    },
+    {
+      "num": 3,
+      "file": "stats.py",
+      "steps": [{ "cmd": "python stats.py" }]
+    }
+  ]
+}

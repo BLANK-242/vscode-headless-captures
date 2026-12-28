@@ -63,6 +63,7 @@ def strip_c(src: str) -> str:
 def strip_m(src: str) -> str:
     out_lines = []
     in_block = False
+    nest = []                                            # open brackets, kept across the lines of a matrix
     for line in src.split("\n"):
         s = line.strip()
         if s == "%{":
@@ -89,7 +90,10 @@ def strip_m(src: str) -> str:
                         break
                     j += 1
                 res.append(line[i:j + 1]); prev = '"'; i = j + 1
-            elif c == "'" and not (prev and (prev.isalnum() or prev in "_)]}.'\"")):
+            elif c == "'" and not (prev and (prev.isalnum() or prev in "_)]}.'\"")
+                                   and not (line[i - 1].isspace() and nest and nest[-1] in "[{")):
+                # after a name or a bracket the quote is a transpose, except after a space inside [ ] or { },
+                # where it starts a new element: [num2str(x) ' 50% done']
                 j = i + 1
                 while j < n:
                     if line[j] == "'" and j + 1 < n and line[j + 1] == "'":
@@ -109,6 +113,10 @@ def strip_m(src: str) -> str:
                 break
             else:
                 res.append(c)
+                if c in "([{":
+                    nest.append(c)
+                elif c in ")]}" and nest:
+                    nest.pop()
                 if not c.isspace():
                     prev = c
                 i += 1

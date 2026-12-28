@@ -11,6 +11,7 @@
     "update.mode": "none",
     "telemetry.telemetryLevel": "off",
     "security.workspace.trust.enabled": false,
+    "task.allowAutomaticTasks": "off",
     "git.enabled": false,
     "files.exclude": { "**/.ipynb_checkpoints": true },
     "search.exclude": { "**/.ipynb_checkpoints": true },

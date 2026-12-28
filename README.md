@@ -35,7 +35,7 @@ documentation that needs genuine VS Code screenshots.
 
 - **Windows 10 or 11** with **Git for Windows** (Git Bash, expected at `C:\Program Files\Git\bin\bash.exe`).
 - **VS Code** with the `code` command on the PATH.
-- **Node.js 18+**.
+- **Node.js 20+** (needed by Playwright).
 - **Microsoft Edge** (part of Windows). Chrome or Playwright's own Chromium can be chosen instead (see
   `TPCAP_BROWSER` below), but only Edge has been tested.
 - Whatever your plan runs (`gcc`, `python`, `octave-cli`...), on the PATH. `serve.sh` also finds
@@ -152,7 +152,7 @@ Extra options of `capture.sh` are passed to `shoot.mjs`. Every option takes a va
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--only 3,5` | all | Capture only these exercises. Delete their old images first. |
+| `--only 3,5` | all | Capture only these exercises. Delete their old images yourself first: a rerun with fewer parts leaves the extra ones behind. |
 | `--kinds code` | `code,term` | Only the code screenshots (`code`) or only the terminal ones (`term`). |
 | `--codelines 52` | 52 | Lines of code per image. |
 | `--codew 1550` | 1550 | Widest editor window, in CSS pixels; longer lines wrap. |
@@ -183,7 +183,7 @@ copy or under git. With `--check` it proves the program is unchanged before rewr
 ```bash
 python strip_comments.py src/*.c --check                          # C: same gcc -S assembly before and after
 python strip_comments.py src/*.c --check --keep-before-functions  # keep a one-line comment before each function
-python strip_comments.py script.py --check                        # Python: same syntax tree (docstrings removed)
+python strip_comments.py script.py --check                        # Python: same syntax tree, apart from the docstrings it removes
 python strip_comments.py script.m                                 # Octave: rerun the script and compare
 ```
 
@@ -197,7 +197,8 @@ original file.
 - **One capture at a time.** Captures share one browser profile. If a capture is killed, close the
   headless Edge it leaves behind (an `msedge.exe` whose command line holds `.state\browser-profile`).
 - **Plans run commands as you.** Every `cmd` and `--pre` runs in a real shell: only use plans you wrote
-  or read.
+  or read. The capture VS Code also trusts the folder it opens (no "trust the authors" question), so point it
+  at your own code only.
 - **Unique file names.** Quick Open finds files by name, so two files with the same name in different
   subfolders of the code folder can be confused. The file must be inside the code folder.
 - **Exact inputs.** An input the program does not read lands in bash ("command not found" in the
